@@ -1,0 +1,24 @@
+{
+  "requestVersion": "face-reading/1.0.0",
+  "measurement": {
+    "measurementVersion": "projected-2d-poc/1.0.0",
+    "modelVersion": "face_landmarker/float16/1;tasks-vision/0.10.22-rc.20250304;CPU",
+    "scope": "prototype_only_unvalidated",
+    "faceCount": 1,
+    "ratios": {
+      "faceHeightToCheekWidth": 0.666667,
+      "innerEyeGapToCheekWidth": 0.333333,
+      "mouthWidthToCheekWidth": 0.5,
+      "noseAlarWidthToCheekWidth": 0.166667
+    },
+    "omitted": {
+      "blur": "unsupported",
+      "detectionConfidence": "not_exposed_by_model",
+      "hairlineHeight": "unsupported_landmarks",
+      "occlusion": "unsupported",
+      "pose": "unsupported",
+      "qualityAccepted": "not_validated",
+      "symmetry": "not_validated"
+    }
+  }
+}
