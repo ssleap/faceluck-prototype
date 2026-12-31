@@ -69,9 +69,36 @@
   window.faceluckOpenExternal = function() {
     const here = location.href;
     if (kakaoTalk) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here); return true; }
+    if (/Line\//i.test(ua)) { const u = new URL(here); u.searchParams.set('openExternalBrowser', '1'); location.href = u.href; return true; }
     if (/Android/i.test(ua)) {
       location.href = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;end'; return true;
     }
     return false;
   };
+
+  // The phone's own camera app: works where a page may not open the camera itself.
+  // Resolves to JPEG bytes, turned upright and made small, or null.
+  window.faceluckTakePhoto = () => new Promise(resolve => {
+    document.getElementById('gulluck-photo')?.remove();
+    const input = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', id: 'gulluck-photo' });
+    input.setAttribute('capture', 'user');
+    input.style.cssText = 'position:fixed;left:-999px;opacity:0';
+    input.addEventListener('cancel', () => { input.remove(); resolve(null); });
+    input.addEventListener('change', async () => {
+      try {
+        const file = input.files[0];
+        if (!file) return resolve(null);
+        const image = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(image.width * scale); canvas.height = Math.round(image.height * scale);
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        image.close();
+        const blob = await new Promise(done => canvas.toBlob(done, 'image/jpeg', .92));
+        resolve(new Uint8Array(await blob.arrayBuffer()));
+      } catch { resolve(null); } finally { input.remove(); }
+    });
+    document.body.append(input);
+    input.click();
+  });
 })();

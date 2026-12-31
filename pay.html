@@ -42,7 +42,7 @@ if (window.top !== window.self) { document.documentElement.remove(); throw new E
   const clientKey = document.querySelector('meta[name="faceluck-toss-client-key"]').content;
   const error = msg => { const e = document.getElementById('error'); e.textContent = msg; e.hidden = false; };
   // Only real products at their real prices, so a crafted link cannot show anything else.
-  const PRODUCTS = {"정밀 관상 풀이":1980,"상세 인연 풀이":1980,"관상 질문 3회":990,"관상 질문 10회":1990,"관상 질문 20회":3490,"전체 풀이 패키지":2900};
+  const PRODUCTS = {"재물운 깊은 풀이":990,"직업운 깊은 풀이":990,"연애·배우자운 깊은 풀이":990,"대인관계 깊은 풀이":990,"인생 흐름 깊은 풀이":990,"다섯 가지 운 전체 풀이":2970,"나머지 네 가지 운 풀이":1980,"나머지 세 가지 운 풀이":990,"상세 인연 풀이":1980};
   if (!/^fl_[A-Za-z0-9_-]{10,60}$/.test(orderId) || !Object.hasOwn(PRODUCTS, orderName) || PRODUCTS[orderName] !== amount) {
     return error('주문 정보가 올바르지 않아요. 앱으로 돌아가 다시 시도해 주세요.');
   }
