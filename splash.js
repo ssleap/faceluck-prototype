@@ -1,5 +1,7 @@
 // First screen while the app downloads, a way out when it does not arrive, and
 // the move out of chat apps whose built-in browser cannot open the camera.
+// A reading takes a minute: Chrome need not offer to install us as an app.
+addEventListener('beforeinstallprompt', e => e.preventDefault());
 (() => {
   const at = id => document.getElementById(id), splash = at('splash');
   if (!splash) return;
