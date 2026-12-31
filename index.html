@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="theme-color" content="#FFFCF6">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://www.gstatic.com https://t1.kakaocdn.net; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://www.gstatic.com https://fonts.gstatic.com https://storage.googleapis.com https://*.kakao.com https://gulluck-api.soop-walking.workers.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; frame-src https://*.kakao.com; form-action 'self' https://*.kakao.com; base-uri 'self'; object-src 'none'">
+  <!-- Invite names must not become Referer headers on static asset requests. -->
+  <meta name="referrer" content="no-referrer">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="얼굴 사진으로 보는 나의 관상과 친구와의 인연점수. 사진은 기기 밖으로 나가지 않아요.">
+  <!-- Link previews (Kakao/Instagram/X). https://gulluck.app is replaced at deploy time. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="굴럭">
+  <meta property="og:title" content="굴럭 · “거기, 잠깐. 관상 좀 보고 가.”">
+  <meta property="og:description" content="AI 할머니가 봐 주는 무료 관상 · 친구와 인연점수까지. 사진은 휴대폰 밖으로 나가지 않아요.">
+  <meta property="og:image" content="https://gulluck.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://gulluck.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- 상용 배포 시 Kakao Developers JavaScript 키를 설정합니다. -->
+  <meta name="faceluck-kakao-js-key" content="4ff340942391b54b9df63ba85d3f841d">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="굴럭">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>굴럭 · 달밤 골목의 관상 할머니</title>
+  <link rel="manifest" href="manifest.json">
+
+  <script src="faceluck_share.js"></script>
+  <style>
+    html,body{background:#FFFCF6}
+    #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;color:#2B2430;background:#FFFCF6;font:700 17px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+    #splash img{width:120px;height:120px;border-radius:28px;object-fit:cover;background:#F3E9D8}
+    #splash small{font-weight:400;font-size:14px;color:#5E5564}
+    #splash .bar{width:150px;height:5px;border-radius:3px;background:#ECE2D4;overflow:hidden}
+    #splash .bar i{display:block;width:40%;height:100%;border-radius:3px;background:#8A5A0B;animation:go 1.3s ease-in-out infinite alternate}
+    #splash button{border:0;border-radius:14px;padding:14px 26px;background:#8A5A0B;color:#fff;font:inherit}
+    @keyframes go{to{transform:translateX(150%)}}
+    @media (prefers-reduced-motion:reduce){#splash .bar i{animation:none;width:100%}}
+  </style>
+</head>
+<body>
+  <div id="splash" role="status">
+    <img src="icons/Icon-192.png" alt="">
+    <div id="splash-text">할머니가 등불을 켜고 있어요</div>
+    <div class="bar" id="splash-bar"><i></i></div>
+    <small id="splash-note">처음에는 몇 초 걸릴 수 있어요</small>
+    <noscript>이 서비스를 쓰려면 브라우저 설정에서 자바스크립트를 켜 주세요.</noscript>
+  </div>
+  <script src="splash.js"></script>
+  <script type="module" src="faceluck_face_detector.js"></script>
+  <script type="module" src="faceluck_face_landmarker.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
